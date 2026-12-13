@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.boutique.stock.controller.LoginController"
+           styleClass="login-root"
+           prefWidth="920" prefHeight="580">
+
+    <HBox maxWidth="780" maxHeight="460" styleClass="login-card">
+
+        <!-- Left branding panel -->
+        <VBox prefWidth="330" spacing="18" styleClass="login-brand-pane">
+            <Label text="INVENTORY SUITE" styleClass="login-badge"/>
+            <Label text="StockFlow" styleClass="login-brand-title"/>
+            <Label text="Smart inventory, sales tracking, and low-stock alerts for your store."
+                   wrapText="true" styleClass="login-brand-subtitle"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="v1.0 • Retail Edition" style="-fx-text-fill: #C7D2FE; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <!-- Right panel: Sign-in form -->
+        <VBox prefWidth="450" spacing="18" alignment="CENTER_LEFT" styleClass="login-form-pane">
+            <VBox spacing="4">
+                <Label text="Welcome back" styleClass="login-title"/>
+                <Label text="Sign in to access your store workspace" styleClass="login-subtitle"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Username" styleClass="field-label"/>
+                <TextField fx:id="usernameField" promptText="Enter your username"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password" onAction="#handleLogin"/>
+            </VBox>
+
+            <Label fx:id="errorLabel" text="" wrapText="true" styleClass="login-error" managed="false" visible="false"/>
+
+            <Button text="Sign In" maxWidth="Infinity" styleClass="btn-primary" onAction="#handleLogin">
+                <VBox.margin>
+                    <Insets top="6"/>
+                </VBox.margin>
+            </Button>
+        </VBox>
+
+    </HBox>
+</StackPane>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.boutique.stock.controller.DashboardController"
+      spacing="20">
+
+    <!-- Top KPI cards -->
+    <HBox spacing="16">
+        <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="kpi-card, kpi-accent-indigo">
+            <Label text="TOTAL PRODUCTS" styleClass="kpi-label"/>
+            <Label fx:id="totalProduitsLabel" text="0" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="kpi-card, kpi-accent-emerald">
+            <Label text="STOCK VALUE" styleClass="kpi-label"/>
+            <Label fx:id="valeurStockLabel" text="0.00" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="kpi-card, kpi-accent-amber">
+            <Label text="LOW STOCK ALERTS" styleClass="kpi-label"/>
+            <Label fx:id="alertesStockLabel" text="0" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="kpi-card, kpi-accent-sky">
+            <Label text="TOTAL REVENUE" styleClass="kpi-label"/>
+            <Label fx:id="chiffreAffairesLabel" text="0.00" styleClass="kpi-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- Two side-by-side summary tables -->
+    <HBox spacing="18" VBox.vgrow="ALWAYS">
+        <VBox spacing="12" HBox.hgrow="ALWAYS" styleClass="card">
+            <Label text="⚠️ Low Stock &amp; Out-of-Stock Products" styleClass="card-title"/>
+            <TableView fx:id="alerteTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colAlerteRef" text="Reference" prefWidth="95"/>
+                    <TableColumn fx:id="colAlerteNom" text="Product" prefWidth="180"/>
+                    <TableColumn fx:id="colAlerteQte" text="Stock" prefWidth="70"/>
+                    <TableColumn fx:id="colAlerteStatut" text="Status" prefWidth="110"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="12" HBox.hgrow="ALWAYS" styleClass="card">
+            <Label text="🧾 Recent Sales" styleClass="card-title"/>
+            <TableView fx:id="recentVentesTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colVenteProduit" text="Product" prefWidth="165"/>
+                    <TableColumn fx:id="colVenteQte" text="Qty" prefWidth="60"/>
+                    <TableColumn fx:id="colVenteTotal" text="Total" prefWidth="95"/>
+                    <TableColumn fx:id="colVenteClient" text="Customer" prefWidth="130"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </HBox>
+
+</VBox>

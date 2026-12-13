@@ -1,0 +1,26 @@
+# Fichiers compilés Maven
+target/
+
+# Fichiers système macOS
+.DS_Store
+
+# Fichiers IDE temporaires
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+
+# Notes de révision personnelles (ne pas envoyer sur GitHub)
+GUIDE_EXAMEN.md
+
+target/
+.DS_Store
+src/main/resources/db.properties
+
+target/
+.DS_Store
+src/main/resources/db.properties
