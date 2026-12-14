@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/stockflow
+db.user=root
+db.password=VOTRE_MOT_DE_PASSE_MYSQL
